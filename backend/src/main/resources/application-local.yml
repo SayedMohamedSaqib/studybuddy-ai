@@ -1,0 +1,14 @@
+# Local development: Docker Postgres from docker-compose.yml, verbose logs.
+spring:
+  jpa:
+    show-sql: false
+logging:
+  level:
+    com.studybuddy: DEBUG
+    org.flywaydb: INFO
+management:
+  endpoint:
+    health:
+      show-details: always
+server:
+  port: 9000
