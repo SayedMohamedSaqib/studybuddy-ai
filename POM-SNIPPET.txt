@@ -1,0 +1,12 @@
+Add this inside <dependencies> ... </dependencies> in backend/pom.xml
+(anywhere among the other <dependency> blocks, NOT inside <dependencyManagement>):
+
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>3.1.0</version>
+		</dependency>
+
+If Maven says it cannot find 3.1.0, look up the latest 3.x version at
+https://central.sonatype.com/artifact/org.springdoc/springdoc-openapi-starter-webmvc-ui
+and use that number instead.

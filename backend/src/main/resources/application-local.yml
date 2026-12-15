@@ -1,14 +1,23 @@
-# Local development: Docker Postgres from docker-compose.yml, verbose logs.
-spring:
-  jpa:
-    show-sql: false
+# Local development only. Production reads real values from environment variables.
+server:
+  port: ${PORT:8081}
+
+studybuddy:
+  jwt:
+    # DEV-ONLY secret. Never use this value anywhere else.
+    secret: ${JWT_SECRET:lhDOt8YwILAvsF7sl3aEe2QOUhTMNuXp6RGfDdJLuJvNHoUI0xxxgRh1V9/7xoYm}
+  auth:
+    cookie-secure: false            # plain http://localhost
+  admin:
+    email: ${ADMIN_EMAIL:admin@studybuddy.local}
+    password: ${ADMIN_PASSWORD:Admin12345}
+
 logging:
   level:
     com.studybuddy: DEBUG
     org.flywaydb: INFO
+
 management:
   endpoint:
     health:
       show-details: always
-server:
-  port: 9000

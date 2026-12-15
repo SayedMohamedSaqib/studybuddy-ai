@@ -10,7 +10,8 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it
+      # Flyway owns the schema. Hibernate never changes it.
+      ddl-auto: none
   flyway:
     enabled: true
   threads:
@@ -18,7 +19,8 @@ spring:
       enabled: true
 
 server:
-  port: ${PORT:8080}       # Render injects PORT
+  port: ${PORT:8080}                    # Render injects PORT
+  forward-headers-strategy: framework   # real client IP behind Render's proxy (rate limiting)
   error:
     include-stacktrace: never
 
@@ -30,3 +32,25 @@ management:
   endpoint:
     health:
       show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+studybuddy:
+  default-school-id: 00000000-0000-0000-0000-000000000001
+  jwt:
+    secret: ${JWT_SECRET:}
+    issuer: studybuddy-api
+    access-ttl: 15m
+    refresh-ttl: 14d
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  auth:
+    cookie-secure: ${COOKIE_SECURE:true}
+    max-failed-logins: 5
+    lock-duration: 15m
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+    full-name: ${ADMIN_NAME:School Admin}
